@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Entorno y secretos
+.env
+*.env.local
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Build output (generado por npm run build, no versionar)
+api/static/assets/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de testing
+test_bug_detector.py
+test_pipeline.py

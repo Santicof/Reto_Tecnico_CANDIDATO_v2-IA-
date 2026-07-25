@@ -1,0 +1,40 @@
+diff --git a/mini_ecommerce/cart.py b/mini_ecommerce/cart.py
+index a1b2c3d..e4f5g6h 100644
+--- a/mini_ecommerce/cart.py
++++ b/mini_ecommerce/cart.py
+@@ -15,6 +15,9 @@ class Cart:
+     def add_item(self, product_id: str, name: str, price: float, quantity: int):
+-        # BUG: no se valida que quantity > 0
++        if quantity <= 0:
++            raise ValueError("La cantidad debe ser mayor a cero")
++        if price < 0:
++            raise ValueError("El precio no puede ser negativo")
+         if product_id in self.items:
+             self.items[product_id]["quantity"] += quantity
+
+diff --git a/mini_ecommerce/auth.py b/mini_ecommerce/auth.py
+index b2c3d4e..f5g6h7i 100644
+--- a/mini_ecommerce/auth.py
++++ b/mini_ecommerce/auth.py
+@@ -8,7 +8,8 @@ import sqlite3
+-SECRET_KEY = "super_secret_key_1234"
++import os
++SECRET_KEY = os.environ.get("SECRET_KEY", "")
++# TODO: mover a variable de entorno en producción
+
+ def login(username: str, password: str) -> dict | None:
+-    query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+-    cursor = _db.execute(query)
++    cursor = _db.execute(
++        "SELECT * FROM users WHERE username = ? AND password = ?",
++        (username, password)
++    )
+
+diff --git a/mini_ecommerce/products.py b/mini_ecommerce/products.py
+index c3d4e5f..g6h7i8j 100644
+--- a/mini_ecommerce/products.py
++++ b/mini_ecommerce/products.py
+@@ -30,4 +30,7 @@ def update_stock(product_id: int, stock_delta: int) -> dict:
+     new_stock = product["stock"] + stock_delta
++    # BUG NUEVO: aún no se valida si new_stock < 0
+     _db.execute("UPDATE products SET stock = ? WHERE id = ?", (new_stock, product_id))
